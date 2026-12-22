@@ -1,6 +1,6 @@
 # A proof that the Ashtekar-Lewandowski volume operator has no gap
 
-**Arhan Canli** (Quantavane). Preprint, 22 December 2026: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
+**Arhan Canli** (Quantavane). Preprint, 22 December 2026: [`paper/main.pdf`](paper/main.pdf). Proved in Lean 4. Not peer reviewed.
 
 In loop quantum gravity the volume of a region of space can take only certain values. Is there a smallest one above zero?
 
@@ -17,13 +17,21 @@ these spins. **New here** are the proof, the exact determinant, the two-sided bo
 **What it does not say.** The statement is about the operator before the dynamics is imposed, not directly about physical states. Other arrangements of five edges, six or more edges in general position, the cubic vertex, and
 other volume operators (Rovelli-Smolin, polyhedral) stay open.
 
-## Check it
-The proof is three pages and elementary. Two programs, Python standard library only, check it in exact arithmetic for finitely many spins:
-```sh
-python3 programs/tensor_check.py    # the operator from its definition, n = 2..5, against the matrix of the paper
-python3 programs/closed_forms.py    # all closed formulas and bounds, n = 2..60
-```
-Both end with `ALL CHECKS PASSED` after a second or two.
+## The proof is checked by Lean
+The theorem is proved in Lean 4 with Mathlib, starting from the spin matrices, with nothing assumed and only the three standard axioms.
+
+| Statement | Lean name |
+|---|---|
+| dimension, determinant, bounds, smallest non-zero volume | `QGVol.theorem1` |
+| the constant √(3/(8 ln(4/3))) | `QGVol.Q_limit` |
+| which arrangements of five edges are covered | `QGVol.geom` |
+| volumes below every δ > 0 | `QGVol.volume_no_gap`, `QGVol.volume_no_gap_general` |
+
+[The workflow "Lean proof"](https://github.com/arhancanli/quantavane-volume-gap/actions/workflows/lean.yml) builds everything from the sources on a GitHub machine, searches for gaps, prints the axioms and replays the files through Lean's kernel. To do it yourself (needs
+[elan](https://github.com/leanprover/elan)): `cd lean && lake exe cache get && lake build && lake env lean Statements.lean`. What Lean cannot check is whether the definitions say what they should: see `spinM` in `lean/QGVolRep.lean`, `QBR` and `Vol` in
+`lean/QGVolVol.lean`, `eps` and `tang` in `lean/QGVolGeom.lean`, and `Inv` in `lean/QGVolMain.lean`. The two corollaries of the paper are not formalised.
+
+There are also two programs in exact arithmetic, Python standard library only: `programs/tensor_check.py` (the operator from its definition, n = 2..5) and `programs/closed_forms.py` (all formulas, n = 2..60). Both end with `ALL CHECKS PASSED`.
 
 ## Use of AI
 AI tools were used for assistance in all parts of this work: finding and writing the proof, the programs, the literature search, the internal checks and the text. The author takes responsibility for the content.

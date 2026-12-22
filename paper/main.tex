@@ -13,7 +13,7 @@
 \newcommand{\HS}{\mathrm{HS}}\newcommand{\jm}{j_{\max}}
 \title{A proof that the Ashtekar--Lewandowski\\ volume operator has no gap}
 \author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
-\date{Preprint, 22 December 2026}
+\date{Preprint, version 2.0, 22 December 2026}
 \begin{document}
 \maketitle\sloppy
 
@@ -203,6 +203,14 @@ at spins with $j_1>\frac12$. Theorem \ref{main} gives an upper bound for that mi
 \section*{Programs}
 Two short programs accompany the paper at \url{https://github.com/arhancanli/quantavane-volume-gap}. They need only the Python standard library and use only integers and fractions in their tests. The first builds the operator from its definition, with all ten triples and the tangents \eqref{tan}, on the full tensor product of the five spins, restricts it to total spin zero and finds
 the same characteristic polynomial and determinant as Theorem \ref{main} for $n=2,3,4,5$; it also checks one vertex with six edges as in Corollary \ref{bundle}. The second checks the matrix entries, the factorisation \eqref{fac}, the determinant, the inverse \eqref{inv} and the bounds for $n=2,\dots,60$, and prints Table \ref{tab}. The proofs do not depend on the programs.
+
+\section{Formal proof}
+Theorems \ref{main} and \ref{geom} are formalised and proved in Lean~4 (version 4.35.0) with the library Mathlib. No statement is assumed: the spin matrices, their tensor product, the invariant vectors, the operator $Q_{BR}=\sum\epsilon(IJK)[J_{IJ}^2,J_{JK}^2]$ and $V=|Q_{BR}|^{1/2}$ are defined as matrices, and the proofs use
+only the three standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The names are \texttt{QGVol.theorem1} (dimension, determinant, the bounds on $\lambda_1$ and on all larger eigenvalues, and the smallest non-zero volume $2\sqrt{\lambda_1}$), \texttt{QGVol.Q\_limit} (the constant), \texttt{QGVol.geom} (Theorem \ref{geom}),
+and \texttt{QGVol.volume\_no\_gap}, \texttt{QGVol.volume\_no\_gap\_general} (eigenvalues of $V$ below every $\delta>0$, at the vertex with the tangents of the paper and at every vertex of Theorem \ref{geom}). The Lean proof also shows that every eigenvalue of $Q$ on the invariant subspace is simple.
+
+It differs from the text in two places. Lemma \ref{tri} is proved as an operator identity, without its statement on the dimension of $M$. Theorem \ref{geom} is proved by a finite check of sign patterns. Corollaries \ref{whole} and \ref{bundle} are not formalised, and neither is the constant $\ell_P^3\sqrt{|Z|}$, which is set to $1$.
+The files, and a public log of a build from the sources with a replay through Lean's kernel, are in the repository named above.
 
 \section*{Use of AI tools}
 AI tools were used for assistance in all parts of this work: finding and writing the proof, the programs, the literature search, the internal checks and the text. The author takes responsibility for the content. This is a preprint. It has not been peer reviewed, and nobody outside the project has checked it.
