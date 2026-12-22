@@ -1,0 +1,219 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\J}{\mathbf J}\newcommand{\Sv}{\mathbf S}\newcommand{\Lv}{\mathbf L}\newcommand{\K}{\mathbf K}
+\newcommand{\A}{\mathbf A}\newcommand{\C}{\mathbf C}\newcommand{\tv}{\boldsymbol\tau}\newcommand{\nv}{\mathbf n}
+\newcommand{\sgn}{\operatorname{sgn}}\newcommand{\Inv}{\operatorname{Inv}}\newcommand{\Area}{\Delta}
+\newcommand{\HS}{\mathrm{HS}}\newcommand{\jm}{j_{\max}}
+\title{A proof that the Ashtekar--Lewandowski\\ volume operator has no gap}
+\author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
+\date{Preprint, 22 December 2026}
+\begin{document}
+\maketitle\sloppy
+
+\begin{abstract}
+In loop quantum gravity the volume of a region of space is an operator with discrete eigenvalues. We prove that the
+Ashtekar--Lewandowski volume operator has no gap: it has non-zero eigenvalues arbitrarily close to zero. This happens at every
+five-valent vertex in general position whose edge tangents do not lie in a half-space. For the spins $(\frac12,j-\frac12,j,j,j)$ the operator
+becomes an explicit tridiagonal matrix of size $2n$, $n=2j$, and the volume is $2\sqrt{\lambda}$ in Planck units, up to a fixed constant, where the smallest $\lambda$ satisfies
+$\frac34n2^{-n}\le\lambda_1\le n\sqrt{2n+1}\,2^{-n}$ and $\lambda_1\sim\sqrt{3/(8\ln\frac43)}\;n^{3/2}2^{-n}$, while all other $\lambda$ tend to infinity.
+Brunnemann and Rideout found the absence of a gap numerically, with this sign vector and, for largest spin up to $\frac92$, with these spins. New here are the proof, the exact determinant, the
+two-sided bounds and the constant. The statement is kinematical. The five-valent sign class $(2,2,2,0)$, vertices with six or more edges in general position, the cubic vertex and
+other volume operators remain open.
+\end{abstract}
+
+\section{Introduction}
+\textbf{The operator.} In loop quantum gravity a state of the geometry of space is described by a graph embedded in space. Each edge carries a spin $j\ge\frac12$, which measures the area of a small surface
+crossed by that edge, and each vertex carries an \emph{intertwiner}, a vector of total spin zero in the product of the spins that meet there. Volume sits at the vertices: the volume of a region is a sum of
+contributions, one for each vertex inside it, and the contribution of a vertex is a finite Hermitian matrix acting on its intertwiners. Classically the volume element is the square root of the modulus of a determinant of three
+vectors; in the quantum theory each triple of edges at the vertex contributes the triple product of its three angular momenta, with a sign $\pm1$ or $0$ given by the orientation of the three tangent
+directions. This is the volume operator of Ashtekar and Lewandowski \cite{AL}; it depends on the way the edges leave the vertex only through these signs.
+
+\textbf{What a gap would mean.} The area operator has a smallest non-zero eigenvalue. If the volume operator had one too, there would be a smallest possible non-zero volume, a built-in lower limit to the size of a
+grain of space. Whether this is so is a question about infinitely many finite matrices, one for each choice of signs and spins: do their non-zero eigenvalues stay away from zero?
+
+\textbf{What was known.} Brunnemann and Thiemann \cite{BT} simplified the matrix elements. Brunnemann and Rideout \cite{BR1,BR2} then computed the spectrum for all spins up to a cut-off $\jm$ at vertices with up to seven edges.
+For four edges they derive a lower bound that grows with $\jm$, in leading order in $\jm$ and under assumptions on the spins \cite[Section 7]{BR2}. For five edges they found that the answer depends on the signs. For some sign vectors the smallest
+non-zero eigenvalue grows with $\jm$, for others it decreases. The smallest values of all come from the sign vector
+$\sigma=(4,2,2,0)$ defined below; table 5 of \cite{BR2} lists the spins that produce them, which are $\frac12(1,n-1,n,n,n)$ for $n=2\jm=2,\dots,9$. A fit to the data gives $\exp(3.395-0.394\cdot2\jm)$ for the smallest eigenvalue of the volume, and the authors speak of ``the absence of a volume gap for
+the 5-vertex''. Beyond $\jm\approx\frac{35}2$ rounding errors hide the effect. In \cite{BR3} they show that the sign vectors at five edges form four classes under renumbering, with zero, constant, growing and decreasing smallest non-zero eigenvalue.
+Numerical data for finitely many spins cannot decide what happens as $\jm\to\infty$. For a different operator, the volume of a quantum polyhedron, Haggard \cite{H} gave arguments for a gap based on classical chaos and noted the contrast with these numerical results.
+
+\textbf{What is new.} We prove the absence of a gap, for exactly the sign vector and the spins just quoted. The matrix turns out to be simple enough for an exact determinant, an explicit inverse, upper and lower bounds that agree up to a factor of order $\sqrt n$, and the exact
+leading behaviour. The proof uses one elementary fact (Lemma \ref{tri}): for a spin $\frac12$ and two other angular momenta, the triple product is the area of a triangle whose sides are the three spins shifted by $\frac12$. We know of no earlier proof.
+
+\textbf{What is not claimed.} The result is about the Ashtekar--Lewandowski operator on gauge invariant states before the dynamics is imposed; it says nothing directly about physical states that solve all constraints. It is not a statement about all five-valent vertices, and
+Section \ref{open} lists what remains open.
+
+\section{Setting and results}
+Let $v$ be a vertex with outgoing edges $e_1,\dots,e_N$, spins $j_I\ge\frac12$, angular momenta $\J_I$, tangent directions $\dot e_I$ and signs $\epsilon(IJK)=\sgn\det(\dot e_I,\dot e_J,\dot e_K)\in\{0,\pm1\}$. On the space $\Inv(j_1,\dots,j_N)$ of intertwiners, where $\sum_I\J_I=0$, put
+\[ Q=\sum_{I<J<K}\epsilon(IJK)\,\J_I\cdot(\J_J\times\J_K).\]
+In the conventions of \cite{BR2} the volume operator is $V=\ell_P^3\sqrt{|Z\,Q_{BR}|}$ with $Q_{BR}=\sum_{I<J<K}\epsilon(IJK)[J_{IJ}^2,J_{JK}^2]$, $\J_{IJ}=\J_I+\J_J$, and $Z=1$. Since
+$[J_{IJ}^2,J_{JK}^2]=4[\J_I\!\cdot\!\J_J,\J_J\!\cdot\!\J_K]=-4i\,\J_I\!\cdot(\J_J\times\J_K)$, we have
+\begin{equation}\label{V} V=2\,\ell_P^3\sqrt{|Z|}\;\sqrt{|Q|}.\end{equation}
+In \cite[(4.13)]{AL} the operator is $\kappa_0\sum_v\sqrt{|q_v|}$ with $q_v=Q/8$ and an undetermined constant $\kappa_0$. Constants play no role below.
+
+For $N=5$ the relation $\sum_I\J_I=0$ eliminates $\J_5$ and gives
+\begin{equation}\label{sig}\begin{aligned}Q&=\sum_{I<J<K\le4}\sigma(IJK)\,\J_I\cdot(\J_J\times\J_K),\\ \sigma(IJK)&=\epsilon(IJK)-\epsilon(IJ5)+\epsilon(IK5)-\epsilon(JK5).\end{aligned}\end{equation}
+(The terms with a repeated index are $\mp i\,\J_I\cdot\J_J$ and cancel in pairs.) We write $\sigma=(\sigma(123),\sigma(124),\sigma(134),\sigma(234))$.
+
+\begin{theorem}\label{main} Let $n\ge2$ be an integer, $(j_1,\dots,j_5)=\frac12(1,\,n-1,\,n,\,n,\,n)$ and $\sigma=(4,2,2,0)$. Then $\dim\Inv=2n$,
+\[|\det Q|=\frac{n!^2\,(2n+1)!}{4^{n}\,(n+1)}\neq0,\]
+and the eigenvalues of $Q$ are $\pm\lambda_1,\dots,\pm\lambda_n$ with $0<\lambda_1\le\dots\le\lambda_n$ and
+\[ \tfrac34\,n\,2^{-n}\ \le\ \lambda_1\ \le\ n\sqrt{2n+1}\;2^{-n},\qquad \lambda_2\ \ge\ \tfrac{\sqrt3}{2}\sqrt{n+2},\]
+\[\lim_{n\to\infty}\frac{2^{n}\lambda_1}{n^{3/2}}=\sqrt{\frac{3}{8\ln(4/3)}}=1.1417\ldots\]
+Hence the smallest non-zero eigenvalue $2\sqrt{\lambda_1}$ of $V$ (in units $\ell_P^3\sqrt{|Z|}$) is at most
+$2\,(n\sqrt{2n+1})^{1/2}\,2^{-n/2}$. It is not zero, and it tends to zero exponentially in the largest spin $\jm=n/2$.
+\end{theorem}
+
+\begin{theorem}\label{geom} Let $v$ be a five-valent vertex such that any three tangents are linearly independent and the tangents are not contained in a closed half-space. Then the edges can be numbered so that $\sigma=\pm(4,2,2,0)$.
+Hence at every such vertex the volume operator has no smallest non-zero eigenvalue: with the spins of Theorem \ref{main} it takes non-zero values that tend to $0$.
+\end{theorem}
+
+\begin{corollary}\label{whole} Let $R$ be any non-empty open region of space; $R$ may be all of space. Then the volume operator $V(R)$ on gauge invariant spin network functions has non-zero eigenvalues that tend to $0$. In particular the
+operator as a whole has no gap: the infimum of its non-zero eigenvalues, over all graphs and all spins, is $0$.
+\end{corollary}
+
+\begin{corollary}\label{bundle} For every $N\ge5$ there is an $N$-valent vertex, with $N-4$ of its edges tangent to each other, at which the volume operator has no smallest non-zero eigenvalue.
+\end{corollary}
+
+That some vertices, for instance four-valent ones, may have a gap does not affect Corollary \ref{whole}, because the operator acts on all graphs. Table \ref{tab} shows the first values.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{rcccccc}
+$n=2\jm$ & $\frac34n2^{-n}$ & $\lambda_1$ & $n\sqrt{2n+1}\,2^{-n}$ & $2^n\lambda_1/n^{3/2}$ & $\lambda_2$ & $2\sqrt{\lambda_1}$\\\hline
+2 & 0.3750 & 0.836221 & 1.1181 & 1.1826 & 3.782 & 1.8289\\
+3 & 0.2812 & 0.706577 & 0.9922 & 1.0878 & 4.665 & 1.6812\\
+4 & 0.1875 & 0.539621 & 0.7500 & 1.0792 & 5.669 & 1.4692\\
+5 & 0.1171 & 0.380777 & 0.5183 & 1.0898 & 6.814 & 1.2341\\
+6 & 0.0703 & 0.252988 & 0.3381 & 1.1017 & 8.073 & 1.0060\\
+7 & 0.0410 & 0.160715 & 0.2119 & 1.1108 & 9.400 & 0.8018\\
+8 & 0.0234 & 0.098742 & 0.1289 & 1.1171 & 10.752 & 0.6285\\
+9 & 0.0131 & 0.059147 & 0.0767 & 1.1216 & 12.108 & 0.4864\\
+10 & 0.0073 & 0.034735 & 0.0448 & 1.1248 & 13.460 & 0.3727
+\end{tabular}
+\caption{The smallest eigenvalue $\lambda_1$ of Theorem \ref{main}, computed from the exact characteristic polynomial and rounded, between the two bounds (lower bound rounded down, upper bound rounded up). The last column is the volume in units $\ell_P^3\sqrt{|Z|}$. For
+$n=2$, $\lambda_1^2=\frac12(15-\sqrt{185})$.}\label{tab}
+\end{table}
+
+\section{A triangle lemma}
+\begin{lemma}\label{tri} Let $\Sv,\A,\C$ be commuting angular momenta of spins $\frac12,p,q$, let $r$ be a total spin, and let $M$ be the multiplicity space of
+$r$ in $\frac12\otimes p\otimes q$. Put $P=p+\frac12$, $P'=q+\frac12$, $P''=r+\frac12$. Then $\dim M=2$ if and only if $P,P',P''$ are the sides of a
+non-degenerate triangle. In that case $\Sv\cdot(\A\times\C)$ acts on $M$, in any orthonormal basis of eigenvectors of $(\A+\C)^2$, and in any orthonormal basis of eigenvectors of $(\Sv+\A)^2$, as a
+matrix with zero diagonal and off-diagonal entries of modulus $\Area(P,P',P'')$, the area of the triangle. If $\dim M=1$ it acts as $0$.
+\end{lemma}
+\begin{proof} $M$ has a basis labelled by the spin $p'\in\{p\pm\frac12\}$ of $\Sv+\A$, subject to $|p'-q|\le r\le p'+q$. Both values occur iff
+$|p-q|+\frac12\le r\le p+q-\frac12$, that is (since $P''-P-P'=r-p-q-\frac12$ is an integer) iff $|P-P'|<P''<P+P'$.
+
+Let $\dim M=2$. On $M$ the operator $\Sv\cdot\A$ has the eigenvalues $p/2$ and $-(p+1)/2$, that is
+$-\frac14\pm\frac P2$; so $\Sv\cdot\A=-\frac14+\frac P2\,\nv_A\!\cdot\!\tv$ for a unit vector $\nv_A\in\mathbb R^3$, with $\tv$ the Pauli matrices. In the same way
+$\Sv\cdot\C=-\frac14+\frac{P'}2\,\nv_C\!\cdot\!\tv$. The operator $\Sv\cdot(\A+\C)$ has on $M$ the eigenvalues $\frac12[r(r+1)-l(l+1)-\frac34]$ with $l=r\mp\frac12$, that is
+$-\frac12\pm\frac{P''}2$, so it equals $-\frac12+\frac{P''}2\,\nv\!\cdot\!\tv$. Adding the first two gives $P\nv_A+P'\nv_C=P''\nv$: a triangle with sides $P,P',P''$. Now
+$[\Sv\cdot\A,\Sv\cdot\C]=\sum_{a,b}A_aC_b[S_a,S_b]=i\,\Sv\cdot(\A\times\C)$, hence
+\[\Sv\cdot(\A\times\C)=-i\,\tfrac{PP'}{4}[\nv_A\!\cdot\!\tv,\nv_C\!\cdot\!\tv]=\tfrac{PP'}{2}(\nv_A\times\nv_C)\cdot\tv=\Area(P,P',P'')\,\nv_\perp\!\cdot\!\tv,\]
+with $\nv_\perp$ a unit vector orthogonal to $\nv$, $\nv_A$ and $\nv_C$. In a basis in which $\nv\cdot\tv$ (or $\nv_A\cdot\tv$) is diagonal, $\nv_\perp\!\cdot\!\tv$ has zero diagonal and
+off-diagonal entries of modulus one. If $\dim M=1$ then $\Sv\cdot\A$ and $\Sv\cdot\C$ are numbers and their commutator vanishes.
+\end{proof}
+The area is given by Heron's formula, $16\,\Area(P,P',P'')^2=\bigl((P+P')^2-P''^2\bigr)\bigl(P''^2-(P-P')^2\bigr)$.
+
+\section{Proof of Theorem \ref{main}}
+Write $\Sv=\J_1$, $\Lv=\J_2+\J_3$, $\K=\Sv+\Lv$, so $\K=-(\J_4+\J_5)$ on $\Inv$. With $\sigma=(4,2,2,0)$,
+\[Q=4X+2Y,\qquad X=\Sv\cdot(\J_2\times\J_3),\quad Y=\Sv\cdot(\Lv\times\J_4).\]
+
+\textbf{Basis.} $\Lv^2$ and $\K^2$ commute, and their joint eigenspaces in $\Inv$ are one-dimensional: choose unit vectors $|l,\kappa\rangle$. Here $l\in\{\frac12,\frac32,\dots,n-\frac12\}$ (from $j_2,j_3$),
+$\kappa\in\{0,1,\dots,n\}$ (from $j_4,j_5$) and $|l-\kappa|=\frac12$. This gives $2n$ states, which we order in a path
+\[o_1,e_1,o_2,e_2,\dots,o_n,e_n,\qquad o_s=|s-\tfrac12,s-1\rangle,\quad e_s=|s-\tfrac12,s\rangle .\]
+
+\textbf{Matrix elements.} $X$ commutes with $\K=\Sv+\J_2+\J_3$. For $\kappa=k$ with $1\le k\le n-1$ we use Lemma \ref{tri} with $\A=\J_2$, $\C=\J_3$, $r=k$: there $X$ has only the entries between
+$e_k$ and $o_{k+1}$, of modulus $\Area(\frac n2,\frac{n+1}2,k+\frac12)$. For $\kappa=0$ and $\kappa=n$ there is one state and $X$ vanishes.
+$Y$ commutes with $\Lv^2$ and is a scalar built from $\Sv,\Lv,\J_4$, whose sum is $-\J_5$. For $l=s-\frac12$ the lemma with $\A=\Lv$, $\C=\J_4$, $r=j_5$ shows that $Y$ has only the entries between
+$o_s$ and $e_s$, of modulus $\Area(s,\frac{n+1}2,\frac{n+1}2)$. By Heron's formula
+\begin{align*}2\,\Area(s,\tfrac{n+1}2,\tfrac{n+1}2)&=\tfrac12\,s\sqrt{(n+1-s)(n+1+s)},\\ 4\,\Area(\tfrac n2,\tfrac{n+1}2,k+\tfrac12)&=\sqrt{k(k+1)(n-k)(n+1+k)} .\end{align*}
+So the matrix of $Q$ is tridiagonal along the path, with zero diagonal. Multiplying the basis vectors by phases we may assume that its off-diagonal entries are positive. If the $o$'s are listed before the
+$e$'s, then $Q=\begin{pmatrix}0&B^{T}\\B&0\end{pmatrix}$, where $B$ is the $n\times n$ matrix with non-zero entries $B_{ss}=2\Area(s,\frac{n+1}2,\frac{n+1}2)$ and $B_{s,s+1}=4\Area(\frac n2,\frac{n+1}2,s+\frac12)$. The two formulas above say that $B$ factorises:
+\begin{equation}\label{fac} B=\tfrac12\,D_E\,(1+2N)\,D_O,\end{equation}
+where $D_E$ and $D_O$ are diagonal with entries $\sqrt{s(n+1+s)}$ and $\sqrt{s(n+1-s)}$, $s=1,\dots,n$, and $N$ is the shift, $N_{s,s+1}=1$.
+The eigenvalues of $Q$ are $\pm$ the singular values of $B$. From \eqref{fac}, $|\det Q|=(\det B)^2=4^{-n}\prod_{s=1}^n s^2(n+1-s)(n+1+s)=4^{-n}n!^2(2n+1)!/(n+1)$.
+
+\textbf{Upper bound.} Let $v_s=(-\frac12)^{s-1}/\sqrt{s(n+1-s)}$. Then $D_Ov=w$ with $w_s=(-\frac12)^{s-1}$, and $(1+2N)w$ vanishes except in the last place, where it is $w_n$. So
+$\|Bv\|=\frac12\sqrt{n(2n+1)}\,2^{-(n-1)}=\sqrt{n(2n+1)}\,2^{-n}$, while $\|v\|\ge|v_1|=n^{-1/2}$. Hence $\lambda_1\le\|Bv\|/\|v\|\le n\sqrt{2n+1}\,2^{-n}$, and $\lambda_1>0$ because $\det B\ne0$.
+
+\textbf{Lower bounds.} $(1+2N)^{-1}=\sum_{m\ge0}(-2N)^m$, so for $k\le i$
+\begin{equation}\label{inv}(B^{-1})_{ki}=(-1)^{i-k}\,2^{\,i-k+1}\big/\sqrt{k(n+1-k)\;i(n+1+i)}\end{equation}
+and $(B^{-1})_{ki}=0$ for $k>i$. As $k(n+1-k)\ge n$ and $i(n+1+i)\ge n+2$, the Hilbert--Schmidt norm satisfies
+\[\|B^{-1}\|_{\HS}^2\le\frac{4}{n(n+2)}\sum_{i\le n}\sum_{k\le i}4^{\,i-k}\le\frac{4}{n(n+2)}\cdot\frac{4^{n+1}}{9},\]
+so $\lambda_1\ge\|B^{-1}\|_{\HS}^{-1}\ge\frac34\sqrt{n(n+2)}\,2^{-n}\ge\frac34n2^{-n}$. Let $T_{ki}$ be the right side of \eqref{inv} for \emph{all} $k,i$. The matrix $T$ has rank one, so the second singular value of
+$B^{-1}$ is at most $\|B^{-1}-T\|\le\|B^{-1}-T\|_{\HS}$, and
+\[\|B^{-1}-T\|_{\HS}^2=\sum_{k>i}\frac{4^{\,i-k+1}}{k(n+1-k)\,i(n+1+i)}\le\frac{4}{n(n+2)}\cdot\frac n3=\frac{4}{3(n+2)} .\]
+The second singular value of $B^{-1}$ is $1/\lambda_2$; this gives the bound on $\lambda_2$.
+
+\textbf{Limit.} $\|T\|^2=4\,a_nb_n$ with $a_n=\sum_{i\le n}\frac{4^i}{i(n+1+i)}$ and $b_n=\sum_{k\le n}\frac{4^{-k}}{k(n+1-k)}$. In $a_n$ put $i=n-d$; since $n/(n-d)\le d+1$, dominated convergence gives
+$2n^24^{-n}a_n\to\sum_{d\ge0}4^{-d}=\frac43$. Since $n/(n+1-k)\le k$, it also gives $nb_n\to\sum_{k\ge1}4^{-k}/k=\ln\frac43$. So
+$4^{-n}n^3\|T\|^2\to\frac83\ln\frac43$. Finally $\bigl|\,\|B^{-1}\|-\|T\|\,\bigr|\le\|B^{-1}-T\|=O(n^{-1/2})$ and $\lambda_1=1/\|B^{-1}\|$. \qed
+
+\section{Proof of Theorem \ref{geom} and of the corollaries}
+\textbf{Theorem \ref{geom}.} Let $G$ be a $2\times5$ matrix whose rows span the space of linear relations of the tangents, with columns $g_I\in\mathbb R^2$. By the duality of maximal minors, $\epsilon(IJK)=c\,\sgn(IJKLM)\,\sgn\det(g_L,g_M)$
+for $\{I,J,K,L,M\}=\{1,\dots,5\}$, with $\sgn(IJKLM)$ the sign of the permutation and a fixed $c=\pm1$. Linear independence of any three tangents means that no two of the $g_I$ are parallel. The tangents are not in a closed half-space iff they have a relation with all coefficients positive
+(Stiemke's lemma), iff all $g_I$ lie in one open half-plane. Then their directions are linearly ordered by angle. Number the edges in this order; then $\det(g_L,g_M)>0$ for all $L<M$, and the signs $\epsilon$ are determined
+up to a global sign. Thus all such vertices agree up to numbering and orientation. One of them is
+\begin{equation}\label{tan}\dot e_1=(0,0,-1),\ \dot e_2=(1,0,0),\ \dot e_3=(-1,-1,2),\ \dot e_4=(-1,1,1),\ \dot e_5=(0,1,0).\end{equation}
+Any three of these are independent, and $2\dot e_1+\dot e_2+\dot e_3+\dot e_5=0$, so they do not lie in a closed half-space. The signs are
+$\epsilon(123)=\epsilon(134)=\epsilon(135)=\epsilon(145)=1$ and $\epsilon=-1$ on the triples $124,125,234,235,245,345$, whence $\sigma=(4,2,2,0)$. A global sign changes $Q$ to $-Q$ and does not change $V$. \qed
+
+The count is $120$: there are $5!$ orders and two values of $c$, and reversing the order together with $c$ gives the same signs. Brunnemann and Rideout \cite{BR2} count $384$ sign vectors $\epsilon$ in general position; the other $264$ belong to vertices whose tangents lie in a half-space.
+
+\textbf{Corollary \ref{whole}.} Take a graph with two vertices $v\in R$ and $v'$, joined by five edges that meet only at $v$ and $v'$, with the tangents \eqref{tan} at $v$ and with five different tangent directions \emph{in one plane} at $v'$. Such curves exist: prescribe the end points and
+the end tangents of five polynomial curves and choose the remaining coefficients generically. Give the edges the spins of Theorem \ref{main}. At $v'$ every three tangents are linearly dependent, so all signs vanish there and the volume of $v'$ is $0$ \cite[Section IV B, property (7)]{AL}. Hence, whether or not $v'$ lies in $R$, $V(R)$ acts on
+these spin network functions as the volume of $v$ alone, and it has the eigenvalues of Theorem \ref{main}. Let $n\to\infty$. \qed
+
+\textbf{Corollary \ref{bundle}.} Replace $e_5$ in \eqref{tan} by $N-4$ different edges with the same tangent. This is allowed: edges are distinguished by their germs, the operator depends only on the oriented tangent directions, and a triple with linearly dependent tangents contributes $0$ \cite[Section IV B, properties (6) and (7)]{AL}.
+So $\epsilon(IJa)=\epsilon(IJ5)$ for the new edges $a$ and $I,J\le4$, and $\epsilon(Iab)=\epsilon(abc)=0$. Hence $Q$ is the five-valent operator with $\J_5$ replaced by $\sum_a\J_a$, and it commutes with $(\sum_a\J_a)^2$. Let all new spins be $\frac12$ except one, which is $\frac n2+\frac{N-5}2$; then the
+total spin $\frac n2$ occurs, and on that part of the space of intertwiners the spectrum is that of Theorem \ref{main}. \qed
+
+This position of the edges is degenerate. Such vertices are excluded in the computations of \cite{BR2}.
+
+\section{Remarks}
+\begin{remark}[Why the eigenvalue is so small] This paragraph is an explanation, not part of the proof. For $j_1=\frac12$ we have $Q=\Sv\cdot\mathbf W$ with $\mathbf W=4\,\J_2\times\J_3+2\,\Lv\times\J_4$. This is an operator of Dirac type on the two-dimensional phase space of the quadrilateral with sides
+$j_2,j_3,j_4,j_5$. At flat quadrilaterals $\mathbf W$ is normal to the plane, and it vanishes only at isolated ones, here at the two ends of the range of $l$. Each zero carries a state that $Q$ almost annihilates, and the two states are coupled only by tunnelling through the whole range of $l$, which has length proportional to $n$. In the path above
+the couplings alternate between weak ($2\Area$) and strong ($4\Area$), and both end couplings are weak; the test vector $v$ is the state at one end.
+\end{remark}
+\begin{remark}[The signs matter] Take the same spins with $\sigma=(2,2,2,0)$. The same computation gives $B=\frac12D_E(1+N)D_O$, so with $H_n=\sum_{k\le n}1/k$
+\[\|B^{-1}\|_{\HS}^2\le4\sum_k\frac1{k(n+1-k)}\sum_i\frac1{i(n+1+i)}\le\frac{8H_n^2}{(n+1)^2},\]
+and all eigenvalues of $Q$ have modulus at least $(n+1)/(2\sqrt2\,H_n)$, which tends to infinity. The decay in Theorem \ref{main} comes from the ratio $4:2$, that is, from the position of the edges.
+\end{remark}
+\begin{remark}[Comparison with the numerical fit] In Theorem \ref{main} the volume decreases like $\exp(-0.3466\cdot2\jm)$, up to powers of $\jm$, with $0.3466=\frac12\ln2$. The fit in \cite{BR2} has the larger rate $0.394$. There is no conflict: \cite{BR2} minimises over all spins up to $\jm$, and by its table 5 the minimum is reached from $2\jm=10$ on
+at spins with $j_1>\frac12$. Theorem \ref{main} gives an upper bound for that minimum. Its exact rate of decay is not known to us.
+\end{remark}
+
+\section{Open questions}\label{open}
+\begin{enumerate}\itemsep2pt
+\item Five edges, general position, tangents in a half-space. By \cite{BR3} there are three classes. In the class of $\sigma=(0,0,0,0)$ the volume is zero. The class of $(2,0,0,0)$ is a four-valent problem. For the class of $(2,2,2,0)$ the numerical results show a growing smallest eigenvalue; a proof of a gap is missing.
+\item Six or more edges in general position. The numerical results \cite{BR2,BR3} show decreasing smallest eigenvalues for some sign vectors with six edges, and for seven edges no sign vector with a growing one. Corollary \ref{bundle} covers only a degenerate position.
+\item The cubic vertex with six edges, for which a gap is reported numerically in \cite{BR2}.
+\item The optimal rate of decay over all spins.
+\item Other volume operators, for instance those of Rovelli and Smolin \cite{RS} and of quantum polyhedra \cite{H}.
+\end{enumerate}
+
+\section*{Programs}
+Two short programs accompany the paper at \url{https://github.com/arhancanli/quantavane-volume-gap}. They need only the Python standard library and use only integers and fractions in their tests. The first builds the operator from its definition, with all ten triples and the tangents \eqref{tan}, on the full tensor product of the five spins, restricts it to total spin zero and finds
+the same characteristic polynomial and determinant as Theorem \ref{main} for $n=2,3,4,5$; it also checks one vertex with six edges as in Corollary \ref{bundle}. The second checks the matrix entries, the factorisation \eqref{fac}, the determinant, the inverse \eqref{inv} and the bounds for $n=2,\dots,60$, and prints Table \ref{tab}. The proofs do not depend on the programs.
+
+\section*{Use of AI tools}
+AI tools were used for assistance in all parts of this work: finding and writing the proof, the programs, the literature search, the internal checks and the text. The author takes responsibility for the content. This is a preprint. It has not been peer reviewed, and nobody outside the project has checked it.
+
+\begin{thebibliography}{9}\itemsep0pt
+\bibitem{AL} A.~Ashtekar, J.~Lewandowski, Quantum theory of geometry II: Volume operators, Adv.\ Theor.\ Math.\ Phys.\ 1 (1998) 388--429, arXiv:gr-qc/9711031.
+\bibitem{BT} J.~Brunnemann, T.~Thiemann, Simplification of the spectral analysis of the volume operator in loop quantum gravity, Class.\ Quantum Grav.\ 23 (2006) 1289, arXiv:gr-qc/0405060.
+\bibitem{BR1} J.~Brunnemann, D.~Rideout, Properties of the volume operator in loop quantum gravity I: Results, Class.\ Quantum Grav.\ 25 (2008) 065001, arXiv:0706.0469.
+\bibitem{BR2} J.~Brunnemann, D.~Rideout, Properties of the volume operator in loop quantum gravity II: Detailed presentation, Class.\ Quantum Grav.\ 25 (2008) 065002, arXiv:0706.0382.
+\bibitem{BR3} J.~Brunnemann, D.~Rideout, Oriented matroids -- combinatorial structures underlying loop quantum gravity, Class.\ Quantum Grav.\ 27 (2010) 205008, arXiv:1003.2348.
+\bibitem{H} H.~M.~Haggard, Pentahedral volume, chaos, and quantum gravity, Phys.\ Rev.\ D 87 (2013) 044020, arXiv:1211.7311.
+\bibitem{RS} C.~Rovelli, L.~Smolin, Discreteness of area and volume in quantum gravity, Nucl.\ Phys.\ B 442 (1995) 593--619, arXiv:gr-qc/9411005.
+\end{thebibliography}
+\end{document}
