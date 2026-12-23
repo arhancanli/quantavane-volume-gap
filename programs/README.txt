@@ -1,4 +1,4 @@
-Programs for "A proof that the Ashtekar-Lewandowski volume operator has no gap" (Arhan Canli, Quantavane)
+Programs for "A second proof, checked in Lean 4, of Fitch's theorem that the Ashtekar-Lewandowski volume operator has no gap" (Arhan Canli, Quantavane)
 https://github.com/arhancanli/quantavane-volume-gap
 
 Python 3 standard library only, no other package. All tests use integers and fractions; no test uses floating point.

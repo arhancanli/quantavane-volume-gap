@@ -1,13 +1,13 @@
 cff-version: 1.2.0
-message: "If you use this proof or the programs, please cite them as below, together with Brunnemann and Rideout (arXiv 0706.0382)."
+message: "If you use this proof or the programs, please cite J. Z. Fitch (doi 10.5281/zenodo.23589734), who proved the theorem first, and Brunnemann and Rideout (arXiv 0706.0382), together with the entry below."
 type: article
-title: "A proof that the Ashtekar-Lewandowski volume operator has no gap"
+title: "A second proof, checked in Lean 4, of Fitch's theorem that the Ashtekar-Lewandowski volume operator has no gap"
 authors:
   - family-names: Canli
     given-names: Arhan
     affiliation: Quantavane
     email: arhan@quantavane.com
-date-released: 2026-12-22
-version: "2.0"
+date-released: 2026-12-23
+version: "3.0"
 license: CC-BY-4.0
 repository-code: "https://github.com/arhancanli/quantavane-volume-gap"

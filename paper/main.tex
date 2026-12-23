@@ -11,24 +11,33 @@
 \newcommand{\A}{\mathbf A}\newcommand{\C}{\mathbf C}\newcommand{\tv}{\boldsymbol\tau}\newcommand{\nv}{\mathbf n}
 \newcommand{\sgn}{\operatorname{sgn}}\newcommand{\Inv}{\operatorname{Inv}}\newcommand{\Area}{\Delta}
 \newcommand{\HS}{\mathrm{HS}}\newcommand{\jm}{j_{\max}}
-\title{A proof that the Ashtekar--Lewandowski\\ volume operator has no gap}
+\title{A second proof, checked in Lean 4, of Fitch's theorem\\ that the Ashtekar--Lewandowski volume operator has no gap}
 \author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
-\date{Preprint, version 2.0, 22 December 2026}
+\date{Preprint, version 3.0, 23 December 2026}
 \begin{document}
 \maketitle\sloppy
 
 \begin{abstract}
-In loop quantum gravity the volume of a region of space is an operator with discrete eigenvalues. We prove that the
-Ashtekar--Lewandowski volume operator has no gap: it has non-zero eigenvalues arbitrarily close to zero. This happens at every
-five-valent vertex in general position whose edge tangents do not lie in a half-space. For the spins $(\frac12,j-\frac12,j,j,j)$ the operator
-becomes an explicit tridiagonal matrix of size $2n$, $n=2j$, and the volume is $2\sqrt{\lambda}$ in Planck units, up to a fixed constant, where the smallest $\lambda$ satisfies
-$\frac34n2^{-n}\le\lambda_1\le n\sqrt{2n+1}\,2^{-n}$ and $\lambda_1\sim\sqrt{3/(8\ln\frac43)}\;n^{3/2}2^{-n}$, while all other $\lambda$ tend to infinity.
-Brunnemann and Rideout found the absence of a gap numerically, with this sign vector and, for largest spin up to $\frac92$, with these spins. New here are the proof, the exact determinant, the
-two-sided bounds and the constant. The statement is kinematical. The five-valent sign class $(2,2,2,0)$, vertices with six or more edges in general position, the cubic vertex and
-other volume operators remain open.
+John Zachary Fitch proved in October 2026 that the Ashtekar--Lewandowski volume operator of loop quantum gravity has no gap: at certain five-valent vertices it has non-zero eigenvalues arbitrarily close to zero \cite{F}. The main theorem of this paper is his,
+with the same spins $(\frac12,j-\frac12,j,j,j)$, the same upper bound and the same leading behaviour, and his lower bound is better than ours. We found his work on 23 December 2026, after version 2.0 of this paper was public.
+What this paper adds is a second proof by an exact factorisation of the matrix, a formal proof in Lean~4 that starts from the spin matrices, a lower bound for all other eigenvalues, the description of the vertices in question as those in general position whose edge tangents do not lie in a half-space, and the step from one vertex to the volume of a region.
+In detail: for the spins above the operator becomes an explicit tridiagonal matrix of size $2n$, $n=2j$, and the volume is $2\sqrt{\lambda}$ in Planck units, up to a fixed constant, where the smallest $\lambda$ satisfies
+$\frac34n2^{-n}\le\lambda_1\le n\sqrt{2n+1}\,2^{-n}$ and $\lambda_1\sim\sqrt{3/(8\ln\frac43)}\;n^{3/2}2^{-n}$, while all other $\lambda$ are at least $\frac{\sqrt3}2\sqrt{n+2}$.
+Brunnemann and Rideout had found the absence of a gap numerically, with this sign vector and, for largest spin up to $\frac92$, with these spins. The statement is kinematical.
 \end{abstract}
 
 \section{Introduction}
+\textbf{Earlier work.} The first proof that we know of that this operator has no gap is by John Zachary Fitch \cite{F}. His paper is dated 22 October 2026 and has been public on GitHub and Zenodo since 23 October 2026, two months before version 1.0 of this paper (22 December 2026). We found this work on 23 December 2026, after version 2.0 was public.
+
+Fitch writes $q$ for the modulus of an eigenvalue of the operator $Q_{BR}$ of Section 2, which is $4\lambda$ in our notation, and $N$ for our $n$. For the signs and the spins of Theorem \ref{main} his Theorem 5.3 says that the smallest $q$ satisfies
+\[\tfrac38P_n\le q_{\min}\le P_n,\qquad P_n=4n\sqrt{2n+1}\;2^{-n},\qquad q_{\min}/P_n\to\bigl(\tfrac{16}3\ln\tfrac43\bigr)^{-1/2}.\]
+The upper bound and the limit are exactly those of Theorem \ref{main}. His lower bound, $\frac38n\sqrt{2n+1}\,2^{-n}$ for $\lambda_1$, is larger than ours for every $n\ge2$. He shows more: at a five-valent vertex in general position the operator is zero or a combination $\alpha\,\J_1\cdot(\J_2\times\J_3)+\beta\,\J_1\cdot(\J_4\times\J_5)$ with three possible pairs of weights
+\cite[Theorem 1.1]{F}, and the gap closes for all weights with $\alpha\beta\ne0$ and $|\alpha|\ne|\beta|$. In particular it closes at every five-valent vertex in general position whose reduced signs contain $\pm4$, which are the vertices of Theorem \ref{geom}. Corollary \ref{bundle} is his Remark 8.1.
+He also proves the sharp gap for the signs $(2,0,0,0)$, a gap for the signs $(2,2,2,0)$ over large sets of spins, and that the gap closes at a six-valent vertex in general position.
+
+\textbf{What is different here.} (i) The proof. Both proofs lead to the same tridiagonal matrix and use its explicit inverse. Fitch estimates products of ratios of its entries. Here the matrix is a product of two diagonal matrices and $1+2N$, with $N$ a shift, see \eqref{fac}, so that the determinant and the inverse are short closed formulas. The formula for the determinant is not stated in \cite{F}, but it follows from Lemma 5.1 there and the products in the proof of Theorem 5.3.
+(ii) The lower bound for $\lambda_2$, which we did not find in \cite{F}. (iii) The description of the vertices: the tangents do not lie in a half-space. In \cite{F} they are described by their signs. (iv) Corollary \ref{whole}, with a graph on which all other vertices have volume zero; \cite{F} states the result for a vertex. (v) A formal proof in Lean~4; there is none in \cite{F}. It covers the upper bound, the limit and our lower bound, not the better lower bound of \cite{F}.
+
 \textbf{The operator.} In loop quantum gravity a state of the geometry of space is described by a graph embedded in space. Each edge carries a spin $j\ge\frac12$, which measures the area of a small surface
 crossed by that edge, and each vertex carries an \emph{intertwiner}, a vector of total spin zero in the product of the spins that meet there. Volume sits at the vertices: the volume of a region is a sum of
 contributions, one for each vertex inside it, and the contribution of a vertex is a finite Hermitian matrix acting on its intertwiners. Classically the volume element is the square root of the modulus of a determinant of three
@@ -38,15 +47,14 @@ directions. This is the volume operator of Ashtekar and Lewandowski \cite{AL}; i
 \textbf{What a gap would mean.} The area operator has a smallest non-zero eigenvalue. If the volume operator had one too, there would be a smallest possible non-zero volume, a built-in lower limit to the size of a
 grain of space. Whether this is so is a question about infinitely many finite matrices, one for each choice of signs and spins: do their non-zero eigenvalues stay away from zero?
 
-\textbf{What was known.} Brunnemann and Thiemann \cite{BT} simplified the matrix elements. Brunnemann and Rideout \cite{BR1,BR2} then computed the spectrum for all spins up to a cut-off $\jm$ at vertices with up to seven edges.
+\textbf{What was known before.} Brunnemann and Thiemann \cite{BT} simplified the matrix elements. Brunnemann and Rideout \cite{BR1,BR2} then computed the spectrum for all spins up to a cut-off $\jm$ at vertices with up to seven edges.
 For four edges they derive a lower bound that grows with $\jm$, in leading order in $\jm$ and under assumptions on the spins \cite[Section 7]{BR2}. For five edges they found that the answer depends on the signs. For some sign vectors the smallest
 non-zero eigenvalue grows with $\jm$, for others it decreases. The smallest values of all come from the sign vector
 $\sigma=(4,2,2,0)$ defined below; table 5 of \cite{BR2} lists the spins that produce them, which are $\frac12(1,n-1,n,n,n)$ for $n=2\jm=2,\dots,9$. A fit to the data gives $\exp(3.395-0.394\cdot2\jm)$ for the smallest eigenvalue of the volume, and the authors speak of ``the absence of a volume gap for
 the 5-vertex''. Beyond $\jm\approx\frac{35}2$ rounding errors hide the effect. In \cite{BR3} they show that the sign vectors at five edges form four classes under renumbering, with zero, constant, growing and decreasing smallest non-zero eigenvalue.
 Numerical data for finitely many spins cannot decide what happens as $\jm\to\infty$. For a different operator, the volume of a quantum polyhedron, Haggard \cite{H} gave arguments for a gap based on classical chaos and noted the contrast with these numerical results.
 
-\textbf{What is new.} We prove the absence of a gap, for exactly the sign vector and the spins just quoted. The matrix turns out to be simple enough for an exact determinant, an explicit inverse, upper and lower bounds that agree up to a factor of order $\sqrt n$, and the exact
-leading behaviour. The proof uses one elementary fact (Lemma \ref{tri}): for a spin $\frac12$ and two other angular momenta, the triple product is the area of a triangle whose sides are the three spins shifted by $\frac12$. We know of no earlier proof.
+\textbf{The proof.} The matrix turns out to be simple enough for an exact determinant, an explicit inverse, upper and lower bounds that agree up to a factor of order $\sqrt n$, and the exact leading behaviour. We use one elementary fact (Lemma \ref{tri}): for a spin $\frac12$ and two other angular momenta, the triple product is the area of a triangle whose sides are the three spins shifted by $\frac12$.
 
 \textbf{What is not claimed.} The result is about the Ashtekar--Lewandowski operator on gauge invariant states before the dynamics is imposed; it says nothing directly about physical states that solve all constraints. It is not a statement about all five-valent vertices, and
 Section \ref{open} lists what remains open.
@@ -63,7 +71,7 @@ For $N=5$ the relation $\sum_I\J_I=0$ eliminates $\J_5$ and gives
 \begin{equation}\label{sig}\begin{aligned}Q&=\sum_{I<J<K\le4}\sigma(IJK)\,\J_I\cdot(\J_J\times\J_K),\\ \sigma(IJK)&=\epsilon(IJK)-\epsilon(IJ5)+\epsilon(IK5)-\epsilon(JK5).\end{aligned}\end{equation}
 (The terms with a repeated index are $\mp i\,\J_I\cdot\J_J$ and cancel in pairs.) We write $\sigma=(\sigma(123),\sigma(124),\sigma(134),\sigma(234))$.
 
-\begin{theorem}\label{main} Let $n\ge2$ be an integer, $(j_1,\dots,j_5)=\frac12(1,\,n-1,\,n,\,n,\,n)$ and $\sigma=(4,2,2,0)$. Then $\dim\Inv=2n$,
+\begin{theorem}[{Fitch \cite[Theorem 5.3]{F}, except the determinant and the bound for $\lambda_2$}]\label{main} Let $n\ge2$ be an integer, $(j_1,\dots,j_5)=\frac12(1,\,n-1,\,n,\,n,\,n)$ and $\sigma=(4,2,2,0)$. Then $\dim\Inv=2n$,
 \[|\det Q|=\frac{n!^2\,(2n+1)!}{4^{n}\,(n+1)}\neq0,\]
 and the eigenvalues of $Q$ are $\pm\lambda_1,\dots,\pm\lambda_n$ with $0<\lambda_1\le\dots\le\lambda_n$ and
 \[ \tfrac34\,n\,2^{-n}\ \le\ \lambda_1\ \le\ n\sqrt{2n+1}\;2^{-n},\qquad \lambda_2\ \ge\ \tfrac{\sqrt3}{2}\sqrt{n+2},\]
@@ -71,8 +79,9 @@ and the eigenvalues of $Q$ are $\pm\lambda_1,\dots,\pm\lambda_n$ with $0<\lambda
 Hence the smallest non-zero eigenvalue $2\sqrt{\lambda_1}$ of $V$ (in units $\ell_P^3\sqrt{|Z|}$) is at most
 $2\,(n\sqrt{2n+1})^{1/2}\,2^{-n/2}$. It is not zero, and it tends to zero exponentially in the largest spin $\jm=n/2$.
 \end{theorem}
+The lower bound for $\lambda_1$ in \cite{F}, $\frac38n\sqrt{2n+1}\,2^{-n}$, is of the same order as the upper bound; ours is not.
 
-\begin{theorem}\label{geom} Let $v$ be a five-valent vertex such that any three tangents are linearly independent and the tangents are not contained in a closed half-space. Then the edges can be numbered so that $\sigma=\pm(4,2,2,0)$.
+\begin{theorem}[{Fitch \cite[Theorems 1.1 and 5.3]{F} in terms of signs}]\label{geom} Let $v$ be a five-valent vertex such that any three tangents are linearly independent and the tangents are not contained in a closed half-space. Then the edges can be numbered so that $\sigma=\pm(4,2,2,0)$.
 Hence at every such vertex the volume operator has no smallest non-zero eigenvalue: with the spins of Theorem \ref{main} it takes non-zero values that tend to $0$.
 \end{theorem}
 
@@ -80,7 +89,7 @@ Hence at every such vertex the volume operator has no smallest non-zero eigenval
 operator as a whole has no gap: the infimum of its non-zero eigenvalues, over all graphs and all spins, is $0$.
 \end{corollary}
 
-\begin{corollary}\label{bundle} For every $N\ge5$ there is an $N$-valent vertex, with $N-4$ of its edges tangent to each other, at which the volume operator has no smallest non-zero eigenvalue.
+\begin{corollary}[{Fitch \cite[Remark 8.1]{F}}]\label{bundle} For every $N\ge5$ there is an $N$-valent vertex, with $N-4$ of its edges tangent to each other, at which the volume operator has no smallest non-zero eigenvalue.
 \end{corollary}
 
 That some vertices, for instance four-valent ones, may have a gap does not affect Corollary \ref{whole}, because the operator acts on all graphs. Table \ref{tab} shows the first values.
@@ -122,7 +131,7 @@ off-diagonal entries of modulus one. If $\dim M=1$ then $\Sv\cdot\A$ and $\Sv\cd
 \end{proof}
 The area is given by Heron's formula, $16\,\Area(P,P',P'')^2=\bigl((P+P')^2-P''^2\bigr)\bigl(P''^2-(P-P')^2\bigr)$.
 
-\section{Proof of Theorem \ref{main}}
+\section{A second proof of Theorem \ref{main}}
 Write $\Sv=\J_1$, $\Lv=\J_2+\J_3$, $\K=\Sv+\Lv$, so $\K=-(\J_4+\J_5)$ on $\Inv$. With $\sigma=(4,2,2,0)$,
 \[Q=4X+2Y,\qquad X=\Sv\cdot(\J_2\times\J_3),\quad Y=\Sv\cdot(\Lv\times\J_4).\]
 
@@ -166,7 +175,7 @@ up to a global sign. Thus all such vertices agree up to numbering and orientatio
 Any three of these are independent, and $2\dot e_1+\dot e_2+\dot e_3+\dot e_5=0$, so they do not lie in a closed half-space. The signs are
 $\epsilon(123)=\epsilon(134)=\epsilon(135)=\epsilon(145)=1$ and $\epsilon=-1$ on the triples $124,125,234,235,245,345$, whence $\sigma=(4,2,2,0)$. A global sign changes $Q$ to $-Q$ and does not change $V$. \qed
 
-The count is $120$: there are $5!$ orders and two values of $c$, and reversing the order together with $c$ gives the same signs. Brunnemann and Rideout \cite{BR2} count $384$ sign vectors $\epsilon$ in general position; the other $264$ belong to vertices whose tangents lie in a half-space.
+The count is $120$: there are $5!$ orders and two values of $c$, and reversing the order together with $c$ gives the same signs. Brunnemann and Rideout \cite{BR2} count $384$ sign vectors $\epsilon$ in general position; the other $264$ belong to vertices whose tangents lie in a half-space. Fitch finds by enumeration that the $120$ sign vectors for which $\sigma$ contains $\pm4$ form one orbit under renumbering \cite[Proposition 4.2]{F}; these are the same $120$.
 
 \textbf{Corollary \ref{whole}.} Take a graph with two vertices $v\in R$ and $v'$, joined by five edges that meet only at $v$ and $v'$, with the tangents \eqref{tan} at $v$ and with five different tangent directions \emph{in one plane} at $v'$. Such curves exist: prescribe the end points and
 the end tangents of five polynomial curves and choose the remaining coefficients generically. Give the edges the spins of Theorem \ref{main}. At $v'$ every three tangents are linearly dependent, so all signs vanish there and the volume of $v'$ is $0$ \cite[Section IV B, property (7)]{AL}. Hence, whether or not $v'$ lies in $R$, $V(R)$ acts on
@@ -181,23 +190,23 @@ This position of the edges is degenerate. Such vertices are excluded in the comp
 \section{Remarks}
 \begin{remark}[Why the eigenvalue is so small] This paragraph is an explanation, not part of the proof. For $j_1=\frac12$ we have $Q=\Sv\cdot\mathbf W$ with $\mathbf W=4\,\J_2\times\J_3+2\,\Lv\times\J_4$. This is an operator of Dirac type on the two-dimensional phase space of the quadrilateral with sides
 $j_2,j_3,j_4,j_5$. At flat quadrilaterals $\mathbf W$ is normal to the plane, and it vanishes only at isolated ones, here at the two ends of the range of $l$. Each zero carries a state that $Q$ almost annihilates, and the two states are coupled only by tunnelling through the whole range of $l$, which has length proportional to $n$. In the path above
-the couplings alternate between weak ($2\Area$) and strong ($4\Area$), and both end couplings are weak; the test vector $v$ is the state at one end.
+the couplings alternate between weak ($2\Area$) and strong ($4\Area$), and both end couplings are weak; the test vector $v$ is the state at one end. Fitch gives this explanation in the language of the Su--Schrieffer--Heeger chain, a chain with alternating weak and strong links and two states at its ends \cite[Section 5.1]{F}.
 \end{remark}
 \begin{remark}[The signs matter] Take the same spins with $\sigma=(2,2,2,0)$. The same computation gives $B=\frac12D_E(1+N)D_O$, so with $H_n=\sum_{k\le n}1/k$
 \[\|B^{-1}\|_{\HS}^2\le4\sum_k\frac1{k(n+1-k)}\sum_i\frac1{i(n+1+i)}\le\frac{8H_n^2}{(n+1)^2},\]
-and all eigenvalues of $Q$ have modulus at least $(n+1)/(2\sqrt2\,H_n)$, which tends to infinity. The decay in Theorem \ref{main} comes from the ratio $4:2$, that is, from the position of the edges.
+and all eigenvalues of $Q$ have modulus at least $(n+1)/(2\sqrt2\,H_n)$, which tends to infinity. The decay in Theorem \ref{main} comes from the ratio $4:2$, that is, from the position of the edges. For these signs and $j_1=\frac12$ Fitch proves a lower bound for all values of the other four spins \cite[Theorem 6.10]{F}.
 \end{remark}
 \begin{remark}[Comparison with the numerical fit] In Theorem \ref{main} the volume decreases like $\exp(-0.3466\cdot2\jm)$, up to powers of $\jm$, with $0.3466=\frac12\ln2$. The fit in \cite{BR2} has the larger rate $0.394$. There is no conflict: \cite{BR2} minimises over all spins up to $\jm$, and by its table 5 the minimum is reached from $2\jm=10$ on
-at spins with $j_1>\frac12$. Theorem \ref{main} gives an upper bound for that minimum. Its exact rate of decay is not known to us.
+at spins with $j_1>\frac12$. Theorem \ref{main} gives an upper bound for that minimum. Its exact rate of decay is not known to us. The same comparison is in \cite[Section 5.2]{F}.
 \end{remark}
 
 \section{Open questions}\label{open}
 \begin{enumerate}\itemsep2pt
-\item Five edges, general position, tangents in a half-space. By \cite{BR3} there are three classes. In the class of $\sigma=(0,0,0,0)$ the volume is zero. The class of $(2,0,0,0)$ is a four-valent problem. For the class of $(2,2,2,0)$ the numerical results show a growing smallest eigenvalue; a proof of a gap is missing.
-\item Six or more edges in general position. The numerical results \cite{BR2,BR3} show decreasing smallest eigenvalues for some sign vectors with six edges, and for seven edges no sign vector with a growing one. Corollary \ref{bundle} covers only a degenerate position.
-\item The cubic vertex with six edges, for which a gap is reported numerically in \cite{BR2}.
+\item Five edges, general position, tangents in a half-space. By \cite{BR3} there are three classes. In the class of $\sigma=(0,0,0,0)$ the volume is zero. In the class of $(2,0,0,0)$ the smallest non-zero modulus of an eigenvalue of $Q$ is $\frac{\sqrt3}2$ \cite[Theorem 5.4]{F}. For the class of $(2,2,2,0)$ a gap is proved over large sets of spins \cite[Theorem 6.1]{F}, and for each fixed spin of the distinguished edge \cite{P3}. A bound for all spins together is missing; it is Conjecture 11.1 of \cite{F}.
+\item Six or more edges in general position. Fitch proves that the gap closes at one six-valent vertex, faster than exponentially \cite[Theorem 8.1]{F}. In \cite{P2} the classes of signs at six and seven edges are treated, with a few undecided ones. Corollary \ref{bundle} covers only a degenerate position.
+\item The cubic vertex with six edges, for which a gap is reported numerically in \cite{BR2}. Part of the spins is treated in \cite{P2}.
 \item The optimal rate of decay over all spins.
-\item Other volume operators, for instance those of Rovelli and Smolin \cite{RS} and of quantum polyhedra \cite{H}.
+\item Other volume operators, for instance those of Rovelli and Smolin \cite{RS} and of quantum polyhedra \cite{H}. For the operator of Rovelli and Smolin Fitch proves a gap at five-valent vertices with an edge of spin $\frac12$ \cite[Theorem 9.1]{F}.
 \end{enumerate}
 
 \section*{Programs}
@@ -209,13 +218,18 @@ Theorems \ref{main} and \ref{geom} are formalised and proved in Lean~4 (version 
 only the three standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The names are \texttt{QGVol.theorem1} (dimension, determinant, the bounds on $\lambda_1$ and on all larger eigenvalues, and the smallest non-zero volume $2\sqrt{\lambda_1}$), \texttt{QGVol.Q\_limit} (the constant), \texttt{QGVol.geom} (Theorem \ref{geom}),
 and \texttt{QGVol.volume\_no\_gap}, \texttt{QGVol.volume\_no\_gap\_general} (eigenvalues of $V$ below every $\delta>0$, at the vertex with the tangents of the paper and at every vertex of Theorem \ref{geom}). The Lean proof also shows that every eigenvalue of $Q$ on the invariant subspace is simple.
 
-It differs from the text in two places. Lemma \ref{tri} is proved as an operator identity, without its statement on the dimension of $M$. Theorem \ref{geom} is proved by a finite check of sign patterns. Corollaries \ref{whole} and \ref{bundle} are not formalised, and neither is the constant $\ell_P^3\sqrt{|Z|}$, which is set to $1$.
+So the upper bound and the limit of \cite[Theorem 5.3 (ii)]{F} are formally proved, up to the factor $4$ between $q$ and $\lambda$. The lower bound of that theorem, the other weights and the other theorems of \cite{F} are not formalised here.
+
+The Lean proof differs from the text in two places. Lemma \ref{tri} is proved as an operator identity, without its statement on the dimension of $M$. Theorem \ref{geom} is proved by a finite check of sign patterns. Corollaries \ref{whole} and \ref{bundle} are not formalised, and neither is the constant $\ell_P^3\sqrt{|Z|}$, which is set to $1$.
 The files, and a public log of a build from the sources with a replay through Lean's kernel, are in the repository named above.
 
 \section*{Use of AI tools}
 AI tools were used for assistance in all parts of this work: finding and writing the proof, the programs, the literature search, the internal checks and the text. The author takes responsibility for the content. This is a preprint. It has not been peer reviewed, and nobody outside the project has checked it.
 
-\begin{thebibliography}{9}\itemsep0pt
+\begin{thebibliography}{99}\itemsep0pt
+\bibitem{F} J.~Z.~Fitch, The volume gap at five-valent vertices, preprint, 22 October 2026, version 1.0.1, Zenodo, \href{https://doi.org/10.5281/zenodo.23589734}{doi:10.5281/zenodo.23589734}, \url{https://github.com/johnzfitch/five-valent-volume-gap}.
+\bibitem{P2} A.~Canli, The volume gap in loop quantum gravity at vertices with four to seven edges, preprint, December 2026, \url{https://github.com/arhancanli/quantavane-volume-gap-many-edges}.
+\bibitem{P3} A.~Canli, The volume gap at five-valent vertices: the last sign class at fixed common spin, preprint, December 2026, \url{https://github.com/arhancanli/quantavane-volume-gap-five-edges}.
 \bibitem{AL} A.~Ashtekar, J.~Lewandowski, Quantum theory of geometry II: Volume operators, Adv.\ Theor.\ Math.\ Phys.\ 1 (1998) 388--429, arXiv:gr-qc/9711031.
 \bibitem{BT} J.~Brunnemann, T.~Thiemann, Simplification of the spectral analysis of the volume operator in loop quantum gravity, Class.\ Quantum Grav.\ 23 (2006) 1289, arXiv:gr-qc/0405060.
 \bibitem{BR1} J.~Brunnemann, D.~Rideout, Properties of the volume operator in loop quantum gravity I: Results, Class.\ Quantum Grav.\ 25 (2008) 065001, arXiv:0706.0469.
