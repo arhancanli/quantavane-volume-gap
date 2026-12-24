@@ -1,9 +1,9 @@
 # A second proof, checked in Lean 4, of Fitch's theorem that the Ashtekar-Lewandowski volume operator has no gap
 
-**Arhan Canli** (Quantavane). Preprint, version 3.0, 23 December 2026: [`paper/main.pdf`](paper/main.pdf). Proved in Lean 4. Not peer reviewed.
+**Arhan Canli** (Quantavane). Preprint, version 3.1, 24 December 2026: [`paper/main.pdf`](paper/main.pdf). Proved in Lean 4. Not peer reviewed.
 
 **The theorem is due to John Zachary Fitch**: [The Volume Gap at Five-Valent Vertices](https://doi.org/10.5281/zenodo.23589734), dated 22 October 2026, public since 23 October 2026 ([code](https://github.com/johnzfitch/five-valent-volume-gap)).
-He has the same spins, the same upper bound, the same leading behaviour and a better lower bound. We found this work on 23 December 2026, after version 2.0 of this paper was public. This repository contains a second proof and a formal proof.
+Fitch has the same spins, the same upper bound, the same leading behaviour and a better lower bound. We found this work on 23 December 2026, after version 2.0 of this paper was public. This repository contains a second proof and a formal proof.
 
 In loop quantum gravity the volume of a region of space can take only certain values. Is there a smallest one above zero?
 
@@ -11,7 +11,7 @@ In loop quantum gravity the volume of a region of space can take only certain va
 
   ¾ n 2⁻ⁿ ≤ λ₁ ≤ n √(2n+1) 2⁻ⁿ,
 
-so it falls exponentially with the spin and is never zero. The upper bound is Fitch's. The lower bound is the one proved here; his is better, ⅜ n √(2n+1) 2⁻ⁿ.
+so it falls exponentially with the spin and is never zero. The upper bound is Fitch's. The lower bound is the one proved here; Fitch's is better, ⅜ n √(2n+1) 2⁻ⁿ.
 
 **What this repository adds**
 - a proof in Lean 4 from the spin matrices, of the upper bound, the exact leading behaviour √(3/(8 ln(4/3))) n^(3/2) 2⁻ⁿ and the lower bound above;
@@ -36,11 +36,12 @@ The theorem is proved in Lean 4 with Mathlib, starting from the spin matrices, w
 
 [The workflow "Lean proof"](https://github.com/arhancanli/quantavane-volume-gap/actions/workflows/lean.yml) builds everything from the sources on a GitHub machine, searches for gaps, prints the axioms and replays the files through Lean's kernel. To do it yourself (needs
 [elan](https://github.com/leanprover/elan)): `cd lean && lake exe cache get && lake build && lake env lean Statements.lean`. What Lean cannot check is whether the definitions say what they should: see `spinM` in `lean/QGVolRep.lean`, `QBR` and `Vol` in
-`lean/QGVolVol.lean`, `eps` and `tang` in `lean/QGVolGeom.lean`, and `Inv` in `lean/QGVolMain.lean`. The two corollaries of the paper are not formalised, and neither are Fitch's better lower bound and his other theorems.
+`lean/QGVolVol.lean`, `eps` and `tang` in `lean/QGVolGeom.lean`, and `Inv` in `lean/QGVolMain.lean`. The two corollaries of the paper are not formalised, and neither are Fitch's better lower bound and other theorems.
 
 There are also two programs in exact arithmetic, Python standard library only: `programs/tensor_check.py` (the operator from its definition, n = 2..5) and `programs/closed_forms.py` (all formulas, n = 2..60). Both end with `ALL CHECKS PASSED`.
 
 ## Versions
+- 3.1 (24 December 2026): wording only; no statement, proof, number or program is changed.
 - 3.0 (23 December 2026): the theorem is credited to J. Z. Fitch, whose work we found on this day. New title, abstract and introduction, credits at the theorems, corrected list of open questions. The proofs, the programs and the Lean files are unchanged.
 - 2.0 (22 December 2026): proof in Lean 4. The text claimed the theorem as new; that was wrong.
 - 1.0 (22 December 2026): first version, with the same wrong claim.

@@ -7,7 +7,7 @@ authors:
     given-names: Arhan
     affiliation: Quantavane
     email: arhan@quantavane.com
-date-released: 2026-12-23
-version: "3.0"
+date-released: 2026-12-24
+version: "3.1"
 license: CC-BY-4.0
 repository-code: "https://github.com/arhancanli/quantavane-volume-gap"

@@ -13,13 +13,13 @@
 \newcommand{\HS}{\mathrm{HS}}\newcommand{\jm}{j_{\max}}
 \title{A second proof, checked in Lean 4, of Fitch's theorem\\ that the Ashtekar--Lewandowski volume operator has no gap}
 \author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
-\date{Preprint, version 3.0, 23 December 2026}
+\date{Preprint, version 3.1, 24 December 2026}
 \begin{document}
 \maketitle\sloppy
 
 \begin{abstract}
-John Zachary Fitch proved in October 2026 that the Ashtekar--Lewandowski volume operator of loop quantum gravity has no gap: at certain five-valent vertices it has non-zero eigenvalues arbitrarily close to zero \cite{F}. The main theorem of this paper is his,
-with the same spins $(\frac12,j-\frac12,j,j,j)$, the same upper bound and the same leading behaviour, and his lower bound is better than ours. We found his work on 23 December 2026, after version 2.0 of this paper was public.
+John Zachary Fitch proved in October 2026 that the Ashtekar--Lewandowski volume operator of loop quantum gravity has no gap: at certain five-valent vertices it has non-zero eigenvalues arbitrarily close to zero \cite{F}. The main theorem of this paper is Fitch's,
+with the same spins $(\frac12,j-\frac12,j,j,j)$, the same upper bound and the same leading behaviour, and Fitch's lower bound is better than ours. We found that work on 23 December 2026, after version 2.0 of this paper was public.
 What this paper adds is a second proof by an exact factorisation of the matrix, a formal proof in Lean~4 that starts from the spin matrices, a lower bound for all other eigenvalues, the description of the vertices in question as those in general position whose edge tangents do not lie in a half-space, and the step from one vertex to the volume of a region.
 In detail: for the spins above the operator becomes an explicit tridiagonal matrix of size $2n$, $n=2j$, and the volume is $2\sqrt{\lambda}$ in Planck units, up to a fixed constant, where the smallest $\lambda$ satisfies
 $\frac34n2^{-n}\le\lambda_1\le n\sqrt{2n+1}\,2^{-n}$ and $\lambda_1\sim\sqrt{3/(8\ln\frac43)}\;n^{3/2}2^{-n}$, while all other $\lambda$ are at least $\frac{\sqrt3}2\sqrt{n+2}$.
@@ -27,13 +27,13 @@ Brunnemann and Rideout had found the absence of a gap numerically, with this sig
 \end{abstract}
 
 \section{Introduction}
-\textbf{Earlier work.} The first proof that we know of that this operator has no gap is by John Zachary Fitch \cite{F}. His paper is dated 22 October 2026 and has been public on GitHub and Zenodo since 23 October 2026, two months before version 1.0 of this paper (22 December 2026). We found this work on 23 December 2026, after version 2.0 was public.
+\textbf{Earlier work.} The first proof that we know of that this operator has no gap is by John Zachary Fitch \cite{F}. That paper is dated 22 October 2026 and has been public on GitHub and Zenodo since 23 October 2026, two months before version 1.0 of this paper (22 December 2026). We found this work on 23 December 2026, after version 2.0 was public.
 
-Fitch writes $q$ for the modulus of an eigenvalue of the operator $Q_{BR}$ of Section 2, which is $4\lambda$ in our notation, and $N$ for our $n$. For the signs and the spins of Theorem \ref{main} his Theorem 5.3 says that the smallest $q$ satisfies
+Fitch writes $q$ for the modulus of an eigenvalue of the operator $Q_{BR}$ of Section 2, which is $4\lambda$ in our notation, and $N$ for our $n$. For the signs and the spins of Theorem \ref{main} Theorem 5.3 there says that the smallest $q$ satisfies
 \[\tfrac38P_n\le q_{\min}\le P_n,\qquad P_n=4n\sqrt{2n+1}\;2^{-n},\qquad q_{\min}/P_n\to\bigl(\tfrac{16}3\ln\tfrac43\bigr)^{-1/2}.\]
-The upper bound and the limit are exactly those of Theorem \ref{main}. His lower bound, $\frac38n\sqrt{2n+1}\,2^{-n}$ for $\lambda_1$, is larger than ours for every $n\ge2$. He shows more: at a five-valent vertex in general position the operator is zero or a combination $\alpha\,\J_1\cdot(\J_2\times\J_3)+\beta\,\J_1\cdot(\J_4\times\J_5)$ with three possible pairs of weights
-\cite[Theorem 1.1]{F}, and the gap closes for all weights with $\alpha\beta\ne0$ and $|\alpha|\ne|\beta|$. In particular it closes at every five-valent vertex in general position whose reduced signs contain $\pm4$, which are the vertices of Theorem \ref{geom}. Corollary \ref{bundle} is his Remark 8.1.
-He also proves the sharp gap for the signs $(2,0,0,0)$, a gap for the signs $(2,2,2,0)$ over large sets of spins, and that the gap closes at a six-valent vertex in general position.
+The upper bound and the limit are exactly those of Theorem \ref{main}. Fitch's lower bound, $\frac38n\sqrt{2n+1}\,2^{-n}$ for $\lambda_1$, is larger than ours for every $n\ge2$. Fitch shows more: at a five-valent vertex in general position the operator is zero or a combination $\alpha\,\J_1\cdot(\J_2\times\J_3)+\beta\,\J_1\cdot(\J_4\times\J_5)$ with three possible pairs of weights
+\cite[Theorem 1.1]{F}, and the gap closes for all weights with $\alpha\beta\ne0$ and $|\alpha|\ne|\beta|$. In particular it closes at every five-valent vertex in general position whose reduced signs contain $\pm4$, which are the vertices of Theorem \ref{geom}. Corollary \ref{bundle} is Remark 8.1 there.
+Fitch also proves the sharp gap for the signs $(2,0,0,0)$, a gap for the signs $(2,2,2,0)$ over large sets of spins, and that the gap closes at a six-valent vertex in general position.
 
 \textbf{What is different here.} (i) The proof. Both proofs lead to the same tridiagonal matrix and use its explicit inverse. Fitch estimates products of ratios of its entries. Here the matrix is a product of two diagonal matrices and $1+2N$, with $N$ a shift, see \eqref{fac}, so that the determinant and the inverse are short closed formulas. The formula for the determinant is not stated in \cite{F}, but it follows from Lemma 5.1 there and the products in the proof of Theorem 5.3.
 (ii) The lower bound for $\lambda_2$, which we did not find in \cite{F}. (iii) The description of the vertices: the tangents do not lie in a half-space. In \cite{F} they are described by their signs. (iv) Corollary \ref{whole}, with a graph on which all other vertices have volume zero; \cite{F} states the result for a vertex. (v) A formal proof in Lean~4; there is none in \cite{F}. It covers the upper bound, the limit and our lower bound, not the better lower bound of \cite{F}.
